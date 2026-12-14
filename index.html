@@ -1,1085 +1,1612 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171713">
-  <meta name="description" content="Mood Café - Tu momento, tu ambiente. Café y bebidas en Melilla.">
-
-  <title>Mood Café | Melilla</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --background: #171713;
-      --secondary: #22221c;
-      --card: #29291f;
-      --text: #f5f0e5;
-      --muted: #aaa797;
-      --brown: #8d6848;
-      --olive: #85875b;
-      --gold: #d3b77b;
-      --border: rgba(255,255,255,.1);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--background);
-      color: var(--text);
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    .announcement {
-      text-align: center;
-      padding: 9px;
-      background: var(--gold);
-      color: #201b12;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(23,23,19,.94);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .navbar {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-family: "Playfair Display", serif;
-      font-size: 29px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .logo span {
-      color: var(--gold);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    nav a:hover {
-      color: var(--gold);
-    }
-
-    .nav-button,
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 12px 21px;
-      border-radius: 4px;
-      background: var(--gold);
-      color: #211b12;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--gold);
-      cursor: pointer;
-      transition: .25s;
-    }
-
-    .button:hover,
-    .nav-button:hover {
-      background: transparent;
-      color: var(--gold);
-    }
-
-    .button.outline {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .button.outline:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      background-size: cover;
-      background-position: center;
-      isolation: isolate;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(90deg, rgba(12,12,10,.92), rgba(12,12,10,.4));
-    }
-
-    .hero-content {
-      max-width: 650px;
-      padding: 100px 0;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-size: 11px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    h1, h2, h3 {
-      font-family: "Playfair Display", serif;
-      line-height: 1.2;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      margin-bottom: 22px;
-    }
-
-    .hero-content p {
-      max-width: 490px;
-      color: #ded8cb;
-      font-size: 16px;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    section {
-      padding: 90px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 45px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(32px, 5vw, 46px);
-      margin-bottom: 13px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .story-image {
-      height: 480px;
-      object-fit: cover;
-      border-radius: 5px;
-    }
-
-    .story-text h2 {
-      font-size: 43px;
-      margin-bottom: 20px;
-    }
-
-    .story-text p {
-      color: var(--muted);
-      margin-bottom: 18px;
-      font-size: 14px;
-    }
-
-    .quote {
-      border-left: 2px solid var(--gold);
-      padding-left: 17px;
-      color: var(--gold) !important;
-      font-family: "Playfair Display", serif;
-      font-size: 20px !important;
-      margin-top: 25px;
-    }
-
-    .moods {
-      background: var(--secondary);
-    }
-
-    .mood-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .mood-card {
-      background: var(--card);
-      padding: 30px 25px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      transition: .3s;
-    }
-
-    .mood-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .mood-icon {
-      font-size: 29px;
-      margin-bottom: 18px;
-    }
-
-    .mood-card h3 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-
-    .mood-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .drink-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      border-radius: 5px;
-      transition: .3s;
-    }
-
-    .drink-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .drink-card img {
-      height: 230px;
-      object-fit: cover;
-    }
-
-    .drink-info {
-      padding: 21px;
-    }
-
-    .drink-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .drink-top h3 {
-      font-size: 21px;
-    }
-
-    .price {
-      color: var(--gold);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .drink-info p {
-      color: var(--muted);
-      font-size: 13px;
-      min-height: 42px;
-    }
-
-    .category {
-      display: inline-block;
-      margin-top: 16px;
-      color: var(--olive);
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .offer {
-      background: var(--secondary);
-    }
-
-    .offer-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .offer-card {
-      padding: 35px;
-      min-height: 190px;
-      background: linear-gradient(135deg, #39372a, #24231d);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-    }
-
-    .offer-card small {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .offer-card h3 {
-      font-size: 28px;
-      margin: 12px 0;
-    }
-
-    .offer-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .gallery-grid img {
-      height: 240px;
-      object-fit: cover;
-      border-radius: 4px;
-      transition: .3s;
-    }
-
-    .gallery-grid img:hover {
-      opacity: .75;
-    }
-
-    .contact {
-      background: var(--secondary);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-
-    .contact-info h2 {
-      font-size: 42px;
-      margin-bottom: 18px;
-    }
-
-    .contact-info > p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
-
-    .contact-line {
-      margin: 16px 0;
-      font-size: 14px;
-    }
-
-    .contact-line span {
-      color: var(--gold);
-      margin-right: 8px;
-    }
-
-    .hours {
-      padding: 30px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-    }
-
-    .hours h3 {
-      font-size: 26px;
-      margin-bottom: 22px;
-    }
-
-    .hours-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .hours-row span:last-child {
-      color: var(--gold);
-      text-align: right;
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 25px;
-    }
-
-    footer {
-      padding: 35px 0;
-      background: #11110e;
-      text-align: center;
-    }
-
-    footer .logo {
-      margin-bottom: 10px;
-    }
-
-    footer p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      margin: 18px 0;
-      color: var(--gold);
-      font-size: 13px;
-    }
-
-    .whatsapp-float {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 30;
-      background: #25D366;
-      color: white;
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 25px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.3);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 800px) {
-      nav {
-        gap: 13px;
-        font-size: 11px;
-      }
-
-      .nav-button {
-        display: none;
-      }
-
-      .story-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .story-image {
-        height: 350px;
-      }
-
-      .menu-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .mood-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 550px) {
-      .navbar {
-        min-height: 65px;
-      }
-
-      .logo {
-        font-size: 24px;
-      }
-
-      nav {
-        gap: 11px;
-      }
-
-      nav a {
-        font-size: 10px;
-      }
-
-      nav a:nth-child(3) {
-        display: none;
-      }
-
-      .hero {
-        min-height: 570px;
-      }
-
-      section {
-        padding: 65px 0;
-      }
-
-      .menu-grid,
-      .offer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .gallery-grid img {
-        height: 160px;
-      }
-
-      .story-text h2,
-      .contact-info h2 {
-        font-size: 34px;
-      }
-
-      .hours {
-        padding: 20px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe2">
+<meta name="description" content="Mood Café: encuentra la bebida que acompaña tu estado de ánimo.">
+<title>Mood Café | Melilla</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f6efe2;
+  --bg2:#ece1cc;
+  --card:#fffaf0;
+  --ink:#2b1b14;
+  --muted:#6b5446;
+  --brown:#4a2c1d;
+  --olive:#5d6a2f;
+  --olive-d:#3f4a1c;
+  --gold:#b98a2e;
+  --line:#d9c9a8;
+  --mood:#f6efe2;
+  --radius:22px;
+  --shadow:0 12px 35px rgba(43,27,20,.08);
+}
+
+:root[data-theme="dark"] {
+  --bg:#1d130e;
+  --bg2:#271a13;
+  --card:#2e2018;
+  --ink:#f3e8d4;
+  --muted:#c4af93;
+  --brown:#e7cfae;
+  --olive:#a7b86a;
+  --olive-d:#c9d68e;
+  --gold:#d9a948;
+  --line:#4a3628;
+  --mood:#1d130e;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:80px;
+}
+
+body {
+  font-family:"DM Sans",sans-serif;
+  font-size:17px;
+  line-height:1.8;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--mood),var(--bg) 900px);
+  background-color:var(--bg);
+  transition:background .8s,color .3s;
+}
+
+h1,h2,h3 {
+  font-family:"Playfair Display",serif;
+  line-height:1.3;
+  color:var(--brown);
+}
+
+a { color:inherit; }
+
+button,input,select { font:inherit; }
+
+button { cursor:pointer; }
+
+img { max-width:100%; display:block; }
+
+:focus-visible {
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+.wrap {
+  max-width:1100px;
+  margin:auto;
+  padding:0 22px;
+}
+
+section { padding:75px 0; }
+
+h2 {
+  font-size:clamp(30px,5vw,45px);
+  margin-bottom:12px;
+}
+
+.lead {
+  color:var(--muted);
+  max-width:55ch;
+  margin-bottom:30px;
+}
+
+.eyebrow {
+  color:var(--olive);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+/* NAVIGATION */
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+
+nav .wrap {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  min-height:68px;
+}
+
+.logo {
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+  font-weight:700;
+  color:var(--brown);
+  text-decoration:none;
+}
+
+.logo span { color:var(--gold); }
+
+.links {
+  display:flex;
+  gap:5px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  margin-left:auto;
+}
+
+.links::-webkit-scrollbar { display:none; }
+
+.links a {
+  padding:8px 13px;
+  border-radius:999px;
+  text-decoration:none;
+  color:var(--muted);
+  white-space:nowrap;
+  font-size:14px;
+}
+
+.links a:hover {
+  background:var(--bg2);
+  color:var(--ink);
+}
+
+.links a.cta {
+  background:var(--olive);
+  color:white;
+}
+
+/* BUTTONS */
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  padding:13px 25px;
+  border-radius:999px;
+  background:var(--olive);
+  color:white;
+  text-decoration:none;
+  transition:.25s;
+  min-height:50px;
+}
+
+.btn:hover {
+  background:var(--olive-d);
+  transform:translateY(-2px);
+}
+
+.btn.ghost {
+  background:transparent;
+  color:var(--brown);
+  border:2px solid var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  padding:55px 0 70px;
+}
+
+.hero .wrap {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:30px;
+  align-items:center;
+}
+
+.hero h1 {
+  font-size:clamp(45px,7vw,80px);
+  margin-bottom:18px;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:19px;
+  max-width:34ch;
+  margin-bottom:28px;
+}
+
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.cup-box {
+  display:grid;
+  place-items:center;
+}
+
+#cup {
+  width:min(390px,85vw);
+  overflow:visible;
+  filter:drop-shadow(0 24px 24px rgba(43,27,20,.2));
+}
+
+#cupTilt {
+  transform-box:fill-box;
+  transform-origin:50% 90%;
+  transition:transform .25s ease-out;
+}
+
+.steam path {
+  stroke:var(--gold);
+  stroke-width:5;
+  stroke-linecap:round;
+  fill:none;
+  opacity:0;
+  animation:steam 4s ease-in-out infinite;
+}
+
+.steam path:nth-child(2) { animation-delay:1.2s; }
+.steam path:nth-child(3) { animation-delay:2.4s; }
+
+@keyframes steam {
+  0% { opacity:0; transform:translateY(14px); }
+  35% { opacity:.8; }
+  100% { opacity:0; transform:translateY(-22px); }
+}
+
+@keyframes rise {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:none; }
+}
+
+/* MOOD SELECTOR */
+
+.moods {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.mood {
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:var(--radius);
+  padding:25px 22px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  gap:10px;
+  min-height:195px;
+  color:var(--ink);
+  transition:.25s;
+}
+
+.mood:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+}
+
+.mood[aria-pressed="true"] {
+  border-color:var(--olive);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--olive) 25%,transparent);
+}
+
+.mood .ic {
+  width:52px;
+  height:52px;
+}
+
+.mood b {
+  font-family:"Playfair Display",serif;
+  font-size:24px;
+  color:var(--brown);
+}
+
+.mood span {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* MOOD RESULT */
+
+#result {
+  display:none;
+  margin-top:25px;
+  background:var(--brown);
+  color:#fbf3e3;
+  border-radius:var(--radius);
+  padding:25px;
+  grid-template-columns:1fr 170px;
+  gap:25px;
+  align-items:center;
+}
+
+#result.show {
+  display:grid;
+  animation:rise .5s ease both;
+}
+
+#result h3 {
+  color:var(--gold);
+  font-size:27px;
+  margin-bottom:7px;
+}
+
+#result p { margin-bottom:7px; }
+
+.result-drink-image {
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:14px;
+  margin-bottom:12px;
+}
+
+#result .price {
+  font-family:"Playfair Display",serif;
+  font-size:26px;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+#result .btn {
+  background:var(--gold);
+  color:#2b1b14;
+}
+
+/* MENU */
+
+.menu-section { background:var(--bg2); }
+
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.chip {
+  border:2px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  padding:9px 19px;
+  border-radius:999px;
+  font-size:14px;
+  min-height:43px;
+}
+
+.chip[aria-pressed="true"] {
+  background:var(--olive);
+  border-color:var(--olive);
+  color:white;
+}
+
+.menu {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:18px;
+}
+
+.drink {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:.25s;
+  display:flex;
+  flex-direction:column;
+}
+
+.drink:hover {
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+
+.drink.hl {
+  border:2px solid var(--olive);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--olive) 20%,transparent);
+}
+
+.drink img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+
+.drink-info {
+  padding:19px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+
+.drink .top {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+}
+
+.drink h3 { font-size:20px; }
+
+.drink .p {
+  font-family:"Playfair Display",serif;
+  font-weight:700;
+  color:var(--gold);
+  white-space:nowrap;
+}
+
+.drink p {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:8px;
+}
+
+.tags {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:auto;
+  padding-top:14px;
+}
+
+.tags i {
+  font-style:normal;
+  font-size:11px;
+  background:var(--bg2);
+  border-radius:999px;
+  padding:3px 11px;
+  color:var(--muted);
+}
+
+/* STORY */
+
+.story { background:var(--bg2); }
+
+.story .wrap {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.story-image {
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.story p {
+  margin-bottom:15px;
+  color:var(--muted);
+  max-width:48ch;
+}
+
+.story q {
+  display:block;
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+  line-height:1.5;
+  color:var(--olive);
+  border-left:4px solid var(--gold);
+  padding-left:20px;
+  quotes:none;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.gallery-grid img {
+  height:230px;
+  width:100%;
+  object-fit:cover;
+  border-radius:15px;
+  transition:.3s;
+}
+
+.gallery-grid img:hover {
+  transform:scale(1.02);
+}
+
+/* OFFERS */
+
+.offer-section { background:var(--bg2); }
+
+.offer-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.offer-card {
+  padding:28px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+
+.offer-card small {
+  color:var(--olive);
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.offer-card h3 {
+  font-size:26px;
+  margin:10px 0;
+}
+
+.offer-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* BOOKING */
+
+form {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+  max-width:720px;
+  box-shadow:var(--shadow);
+}
+
+label {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  font-weight:600;
+  font-size:14px;
+}
+
+input,select {
+  padding:12px 14px;
+  border:2px solid var(--line);
+  border-radius:13px;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:50px;
+  width:100%;
+}
+
+input:focus,select:focus {
+  outline:none;
+  border-color:var(--olive);
+}
+
+.full { grid-column:1/-1; }
+
+#ok {
+  display:none;
+  grid-column:1/-1;
+  background:color-mix(in srgb,var(--olive) 18%,transparent);
+  border-radius:14px;
+  padding:16px;
+  font-size:14px;
+}
+
+#ok.show { display:block; }
+
+/* CONTACT */
+
+.contact {
+  background:var(--bg2);
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.contact-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:25px;
+}
+
+.contact-card h3 {
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.contact-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.contact-card a {
+  color:var(--olive);
+  text-decoration:none;
+}
+
+/* FOOTER */
+
+footer {
+  text-align:center;
+  padding:35px 20px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.footer-logo {
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+  color:var(--brown);
+  margin-bottom:8px;
+}
+
+.socials {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin:15px 0;
+}
+
+.socials a {
+  color:var(--olive);
+  text-decoration:none;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:60;
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#25d366;
+  color:white;
+  text-decoration:none;
+  font-size:25px;
+  box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+@media(max-width:760px) {
+  section { padding:55px 0; }
+
+  .hero .wrap,
+  .story .wrap {
+    grid-template-columns:1fr;
+  }
+
+  .cup-box { order:-1; }
+
+  .hero { padding-top:30px; }
+
+  .moods { grid-template-columns:1fr; }
+
+  .mood {
+    min-height:0;
+    display:grid;
+    grid-template-columns:55px 1fr;
+    align-items:center;
+  }
+
+  .mood span { grid-column:2; }
+
+  #result { grid-template-columns:1fr; }
+
+  #result .result-side {
+    max-width:220px;
+  }
+
+  .story-image { height:300px; }
+
+  .contact-grid { grid-template-columns:1fr; }
+
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+
+  .gallery-grid img { height:160px; }
+}
+
+@media(max-width:520px) {
+  nav .wrap { gap:8px; }
+  .logo { font-size:22px; }
+  .links a { font-size:11px; padding:7px 8px; }
+  .links a:nth-child(4) { display:none; }
+
+  .hero h1 { font-size:46px; }
+
+  form { grid-template-columns:1fr; padding:20px; }
+
+  .offer-grid { grid-template-columns:1fr; }
+
+  .drink img { height:210px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="announcement" id="announcement"></div>
+<!-- NAVIGATION -->
+<nav aria-label="Navegación principal">
+  <div class="wrap">
+    <a class="logo" href="#home">Mood<span>.</span></a>
 
-  <header>
-    <div class="container navbar">
-      <a href="#" class="logo" id="logo"></a>
-
-      <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#menu">Menú</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-      <a href="#contacto" class="nav-button">Visítanos</a>
+    <div class="links">
+      <a href="#home">Inicio</a>
+      <a href="#mood">Tu Mood</a>
+      <a href="#menu">Carta</a>
+      <a href="#story">Nuestra historia</a>
+      <a href="#book" class="cta">Reservar</a>
+      <a href="#contact">Contacto</a>
     </div>
-  </header>
+  </div>
+</nav>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow" id="heroEyebrow"></div>
-          <h1 id="heroTitle"></h1>
-          <p id="heroDescription"></p>
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="wrap">
 
-          <div class="hero-actions">
-            <a href="#menu" class="button">Descubrir menú</a>
-            <a href="#contacto" class="button outline">Encuéntranos</a>
-          </div>
-        </div>
+    <div>
+      <div class="eyebrow" id="heroEyebrow"></div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroDescription"></p>
+
+      <div class="hero-actions">
+        <a class="btn" href="#mood">Descubre tu Mood</a>
+        <a class="btn ghost" href="#menu">Ver la carta</a>
       </div>
-    </section>
-
-    <section id="nosotros">
-      <div class="container story-grid">
-        <img id="storyImage" class="story-image" alt="Interior de Mood Café">
-
-        <div class="story-text">
-          <div class="eyebrow">Nuestra filosofía</div>
-          <h2 id="storyTitle"></h2>
-          <p id="storyDescription"></p>
-          <p class="quote" id="storyQuote"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="moods">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Elige tu ambiente</div>
-          <h2>¿Cuál es tu Mood?</h2>
-          <p>Un café para cada momento. Encuentra el ambiente que acompaña tu día.</p>
-        </div>
-
-        <div class="mood-grid" id="moodGrid"></div>
-      </div>
-    </section>
-
-    <section id="menu">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Nuestra selección</div>
-          <h2>El menú</h2>
-          <p>Descubre nuestras bebidas y encuentra tu próximo favorito.</p>
-        </div>
-
-        <div class="menu-grid" id="menuGrid"></div>
-      </div>
-    </section>
-
-    <section class="offer" id="ofertas">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Algo especial</div>
-          <h2>Ofertas y novedades</h2>
-          <p>Pequeños detalles que hacen especial cada visita.</p>
-        </div>
-
-        <div class="offer-grid" id="offerGrid"></div>
-      </div>
-    </section>
-
-    <section id="galeria">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Momentos Mood</div>
-          <h2>Nuestra galería</h2>
-          <p>Un vistazo a nuestro mundo.</p>
-        </div>
-
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </section>
-
-    <section class="contact" id="contacto">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <div class="eyebrow">Ven a conocernos</div>
-          <h2>Tu próximo momento empieza aquí.</h2>
-          <p>Estamos deseando recibirte. Ven a disfrutar de tu café favorito en Mood Café.</p>
-
-          <div class="contact-line">
-            <span>📍</span><strong>Dirección:</strong>
-            <span id="address"></span>
-          </div>
-
-          <div class="contact-line">
-            <span>📞</span><strong>Teléfono:</strong>
-            <span id="phone"></span>
-          </div>
-
-          <div class="contact-line">
-            <span>✉️</span><strong>Email:</strong>
-            <span id="email"></span>
-          </div>
-
-          <div class="contact-actions">
-            <a class="button" id="whatsappButton" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="button outline" id="mapButton" target="_blank" rel="noopener">Cómo llegar</a>
-          </div>
-        </div>
-
-        <div class="hours">
-          <h3>Horario de apertura</h3>
-          <div id="hoursList"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="logo" id="footerLogo"></div>
-      <p id="footerText"></p>
-
-      <div class="socials" id="socials"></div>
-
-      <p>© <span id="year"></span> <span id="footerName"></span>. Todos los derechos reservados.</p>
     </div>
-  </footer>
 
-  <a class="whatsapp-float" id="floatingWhatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+    <div class="cup-box" aria-hidden="true">
+      <svg id="cup" viewBox="0 0 300 260">
+        <g id="cupTilt">
 
-  <script>
-    /* =====================================================
-       MOOD CAFÉ - PANEL PRINCIPAL DE CONFIGURACIÓN
+          <g class="steam">
+            <path d="M110 70 q-14 -18 0 -36 q14 -18 0 -36"/>
+            <path d="M150 70 q-14 -18 0 -36 q14 -18 0 -36"/>
+            <path d="M190 70 q-14 -18 0 -36 q14 -18 0 -36"/>
+          </g>
 
-       MODIFICA LOS DATOS AQUÍ.
-       No necesitas tocar el resto del código.
-    ===================================================== */
+          <ellipse cx="150" cy="226" rx="128" ry="24" fill="#d9c9a8"/>
+          <ellipse cx="150" cy="220" rx="108" ry="18" fill="#efe3c9"/>
 
-    const CONFIG = {
+          <path d="M232 112 h22 a32 32 0 0 1 0 64 h-30"
+            fill="none" stroke="#4a2c1d" stroke-width="14" stroke-linecap="round"/>
 
-      cafe: {
-        name: "Mood Café",
-        slogan: "Tu momento, tu ambiente.",
-        city: "Melilla",
-        address: "Calle General Marina, Melilla, España"
-      },
+          <path d="M62 100 h176 v46 a88 74 0 0 1 -176 0 z" fill="#4a2c1d"/>
+          <path d="M62 118 h176" stroke="#b98a2e" stroke-width="5"/>
 
-      contact: {
-        phone: "+34 600461487",
-        whatsapp: "34600461487",
-        email: "caffe.mood1@gmail.com",
+          <ellipse cx="150" cy="100" rx="88" ry="20" fill="#2b1b14"/>
+          <ellipse cx="150" cy="102" rx="74" ry="14" fill="#7a4a2c"/>
 
-        instagram: "https://instagram.com/",
-        facebook: "https://facebook.com/",
-        tiktok: "https://tiktok.com/"
-      },
+          <path d="M128 102 q22 -10 44 0 q-22 8 -44 0z"
+            fill="#e8d3ab" opacity=".85"/>
 
-      announcement: "MOOD CAFÉ · MELILLA · TU MOMENTO, TU AMBIENTE",
+          <circle cx="104" cy="168" r="6" fill="#5d6a2f"/>
+          <circle cx="150" cy="184" r="6" fill="#5d6a2f"/>
+          <circle cx="196" cy="168" r="6" fill="#5d6a2f"/>
 
-      text: {
-        heroEyebrow: "CAFÉ · SABOR · EXPERIENCIA",
-        heroTitle: "No es solo café. Es tu momento.",
-        heroDescription: "Un espacio para desconectar, disfrutar y encontrar tu propio Mood. Te esperamos en Melilla.",
+        </g>
+      </svg>
+    </div>
 
-        storyTitle: "Un lugar para sentirte bien.",
-        storyDescription: "En Mood Café creemos que un café es mucho más que una bebida. Es una pausa, una conversación, una idea o simplemente un momento para ti. Queremos ofrecerte un espacio acogedor donde cada detalle tenga personalidad.",
+  </div>
+</header>
 
-        storyQuote: "Cada día merece un buen momento.",
+<!-- MOOD SELECTOR -->
+<section id="mood">
+  <div class="wrap">
 
-        footerText: "Tu momento, tu ambiente. Hecho con pasión en Melilla."
-      },
+    <div class="eyebrow">Una bebida para cada momento</div>
+    <h2>¿Cómo estás hoy?</h2>
+    <p class="lead">
+      Elige lo que mejor representa cómo te sientes.
+      Nosotros te recomendaremos una bebida.
+    </p>
 
-      images: {
-        hero: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85",
+    <div class="moods" id="moodGrid"></div>
 
-        story: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85",
+    <div id="result" aria-live="polite">
 
-        gallery: [
-          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85",
-          "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85",
-          "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=85",
-          "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85",
-          "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85",
-          "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=85"
-        ]
-      },
+      <div>
+        <h3 id="rTitle"></h3>
+        <p id="rMsg"></p>
+        <p id="rDesc"></p>
+      </div>
 
-      colors: {
-        background: "#171713",
-        secondary: "#22221c",
-        card: "#29291f",
-        text: "#f5f0e5",
-        muted: "#aaa797",
-        brown: "#8d6848",
-        olive: "#85875b",
-        gold: "#d3b77b"
-      },
+      <div class="result-side">
+        <img id="rImage" class="result-drink-image" alt="Bebida recomendada">
+        <div class="price" id="rPrice"></div>
+        <a class="btn" href="#menu" id="rGo">Ver en la carta</a>
+      </div>
 
-      settings: {
-        currency: "€",
-        showStory: true,
-        showGallery: true,
-        showOffers: true,
-        showMoods: true
-      },
+    </div>
+  </div>
+</section>
 
-      hours: [
-        { day: "Lunes - Viernes", time: "08:00 - 22:00" },
-        { day: "Sábado", time: "09:00 - 23:00" },
-        { day: "Domingo", time: "09:00 - 21:00" }
-      ],
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="wrap">
 
-      moods: [
-        {
-          icon: "☕",
-          name: "Focus Mood",
-          description: "Para concentrarte, estudiar o trabajar tranquilamente."
-        },
-        {
-          icon: "🌿",
-          name: "Calm Mood",
-          description: "Un momento de calma para desconectar del mundo."
-        },
-        {
-          icon: "☀️",
-          name: "Fresh Mood",
-          description: "Energía, frescura y buen ambiente para tu día."
-        }
-      ],
+    <div class="eyebrow">Nuestra selección</div>
+    <h2>La carta de Mood</h2>
+    <p class="lead">
+      Cada bebida tiene su propia personalidad.
+      Encuentra la que más te guste.
+    </p>
 
-      drinks: [
-        {
-          name: "Espresso",
-          price: 1.50,
-          category: "Coffee",
-          description: "Intenso, equilibrado y lleno de carácter.",
-          image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85",
-          available: true
-        },
-        {
-          name: "Caffè Latte",
-          price: 2.80,
-          category: "Coffee",
-          description: "Espresso con leche cremosa y suave.",
-          image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85",
-          available: true
-        },
-        {
-          name: "Iced Latte",
-          price: 3.20,
-          category: "Cold Coffee",
-          description: "Café frío, leche y mucho sabor.",
-          image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85",
-          available: true
-        },
-        {
-          name: "Cold Brew",
-          price: 3.50,
-          category: "Cold Coffee",
-          description: "Café infusionado en frío, suave y refrescante.",
-          image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85",
-          available: true
-        },
-        {
-          name: "Cappuccino",
-          price: 2.70,
-          category: "Coffee",
-          description: "Espresso, leche vaporizada y espuma.",
-          image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=85",
-          available: true
-        },
-        {
-          name: "Matcha Latte",
-          price: 3.80,
-          category: "Special Drinks",
-          description: "Matcha con leche, una experiencia diferente.",
-          image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85",
-          available: true
-        }
-      ],
+    <div class="filters" id="filters"></div>
 
-      offers: [
-        {
-          label: "Oferta especial",
-          title: "Coffee Time",
-          description: "Tu pausa favorita merece un momento especial."
-        },
-        {
-          label: "Novedad",
-          title: "Descubre nuevos sabores",
-          description: "Prueba nuestras bebidas especiales y encuentra tu favorita."
-        }
-      ]
-    };
+    <div class="menu" id="menuGrid"></div>
 
-    /* =====================================================
-       FIN DE LA CONFIGURACIÓN
-       El resto del código actualiza la página automáticamente.
-    ===================================================== */
+  </div>
+</section>
 
-    const $ = (id) => document.getElementById(id);
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
 
-    function setText(id, value) {
-      $(id).textContent = value ?? "";
+    <img id="storyImage" class="story-image" alt="El ambiente de Mood Café">
+
+    <div>
+      <div class="eyebrow">Nuestra filosofía</div>
+      <h2 id="storyTitle"></h2>
+      <p id="storyText1"></p>
+      <p id="storyText2"></p>
+      <q id="storyQuote"></q>
+    </div>
+
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offer-section" id="offers">
+  <div class="wrap">
+
+    <div class="eyebrow">Algo especial</div>
+    <h2>Ofertas y novedades</h2>
+    <p class="lead">Pequeños detalles para disfrutar aún más de tu momento.</p>
+
+    <div class="offer-grid" id="offerGrid"></div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+
+    <div class="eyebrow">Momentos Mood</div>
+    <h2>Un vistazo a nuestro mundo</h2>
+    <p class="lead">Un espacio pensado para disfrutar de cada instante.</p>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="wrap">
+
+    <div class="eyebrow">Te esperamos</div>
+    <h2>Reserva tu mesa</h2>
+    <p class="lead">
+      Completa los datos y envíanos tu solicitud por WhatsApp.
+      Confirmaremos tu reserva contigo.
+    </p>
+
+    <form id="bookForm">
+
+      <label class="full">
+        Nombre
+        <input id="bName" required autocomplete="name" placeholder="Tu nombre">
+      </label>
+
+      <label>
+        Fecha
+        <input id="bDate" type="date" required>
+      </label>
+
+      <label>
+        Hora
+        <input id="bTime" type="time" required value="18:00">
+      </label>
+
+      <label class="full">
+        Número de personas
+        <select id="bN">
+          <option value="1">1 persona</option>
+          <option value="2" selected>2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas</option>
+          <option value="5">5 personas</option>
+          <option value="6">6 personas</option>
+          <option value="7 o más">7 o más</option>
+        </select>
+      </label>
+
+      <button class="btn full" type="submit">Enviar solicitud</button>
+
+      <div id="ok" role="status"></div>
+
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <h3>📍 Dirección</h3>
+        <p id="address"></p>
+        <p><a id="mapLink" target="_blank" rel="noopener">Cómo llegar</a></p>
+      </div>
+
+      <div class="contact-card">
+        <h3>🕒 Horario</h3>
+        <div id="hoursList"></div>
+      </div>
+
+      <div class="contact-card">
+        <h3>✉️ Contacto</h3>
+        <p id="phone"></p>
+        <p id="email"></p>
+        <p><a id="contactWhatsApp" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mood<span>.</span></div>
+  <p id="footerText"></p>
+
+  <div class="socials" id="socials"></div>
+
+  <p>© <span id="year"></span> Mood Café. Todos los derechos reservados.</p>
+</footer>
+
+<a class="whatsapp" id="floatingWhatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+
+<script>
+/* =========================================================
+   MOOD CAFÉ - CONFIGURACIÓN GENERAL
+
+   EDITA AQUÍ LOS DATOS, IMÁGENES, PRECIOS Y RECOMENDACIONES.
+   El resto de la página se actualiza automáticamente.
+========================================================= */
+
+const CONFIG = {
+
+  cafe: {
+    name: "Mood Café",
+    city: "Melilla",
+    address: "Calle General Marina, Melilla, España"
+  },
+
+  contact: {
+    phone: "+34 600 000 000",
+    whatsapp: "34600000000",
+    email: "hola@moodcafe.es",
+
+    instagram: "https://instagram.com/",
+    facebook: "https://facebook.com/",
+    tiktok: "https://tiktok.com/"
+  },
+
+  currency: "EUR",
+
+  colors: {
+    background: "#f6efe2",
+    secondary: "#ece1cc",
+    card: "#fffaf0",
+    text: "#2b1b14",
+    brown: "#4a2c1d",
+    olive: "#5d6a2f",
+    gold: "#b98a2e"
+  },
+
+  images: {
+    story: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85",
+
+    gallery: [
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=85"
+    ]
+  },
+
+  text: {
+    heroEyebrow: "CAFÉ · SABOR · EXPERIENCIA",
+    heroTitle: "¿Cómo estás hoy?",
+    heroDescription: "En Mood no te preguntamos qué quieres beber, sino cómo te sientes. Después, elegimos una bebida que acompañe tu momento.",
+
+    storyTitle: "No es solo café. Es una forma de sentir.",
+    storyText1: "Mood nació de una idea sencilla: no todos los días somos iguales y tampoco necesitamos el mismo café. Hay días en los que buscamos concentración, otros en los que necesitamos calma y momentos en los que simplemente queremos algo refrescante.",
+    storyText2: "Por eso, nuestra primera pregunta no es qué deseas tomar. Es cómo estás hoy. Queremos que cada visita sea una experiencia personal, cercana y especial.",
+    storyQuote: "El café no es solo una bebida, es una forma de regalarte un momento.",
+
+    footer: "Tu momento, tu ambiente. Hecho con pasión en Melilla."
+  },
+
+  moods: [
+    {
+      id: "focus",
+      icon: "◎",
+      name: "Necesito concentrarme",
+      description: "Para los días llenos de tareas y objetivos.",
+      title: "Bienvenido, persona con objetivos.",
+      message: "Hoy necesitas claridad y energía. Tenemos algo para acompañarte.",
+      drinkId: "d1",
+      color: "#e3dcc0"
+    },
+    {
+      id: "calm",
+      icon: "〰",
+      name: "Quiero tranquilidad",
+      description: "Para bajar el ritmo y disfrutar del momento.",
+      title: "Aquí no hay prisa.",
+      message: "Busca tu rincón favorito, respira y disfruta de algo suave.",
+      drinkId: "d3",
+      color: "#efe1cf"
+    },
+    {
+      id: "fresh",
+      icon: "❋",
+      name: "Quiero algo refrescante",
+      description: "Para recuperar la frescura y cambiar de ambiente.",
+      title: "¡Vamos a refrescar el día!",
+      message: "Un sabor fresco puede ser justo lo que necesitas.",
+      drinkId: "d4",
+      color: "#dfe6c8"
     }
+  ],
 
-    function cleanPhone(value) {
-      return String(value).replace(/[^\d+]/g, "");
+  filters: [
+    { id: "all", name: "Todos" },
+    { id: "hot", name: "Calientes" },
+    { id: "cold", name: "Fríos" },
+    { id: "sweet", name: "Dulces" },
+    { id: "strong", name: "Intensos" }
+  ],
+
+  tagNames: {
+    hot: "Caliente",
+    cold: "Frío",
+    sweet: "Dulce",
+    strong: "Intenso"
+  },
+
+  drinks: [
+    {
+      id: "d1",
+      name: "Espresso del amanecer",
+      price: 2.50,
+      description: "Un espresso intenso con notas de cacao y un aroma profundo.",
+      tags: ["hot", "strong"],
+      image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85",
+      available: true
+    },
+    {
+      id: "d2",
+      name: "Café árabe con cardamomo",
+      price: 2.80,
+      description: "Café aromático con cardamomo y un toque tradicional.",
+      tags: ["hot"],
+      image: "https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=900&q=85",
+      available: true
+    },
+    {
+      id: "d3",
+      name: "Latte de rosa y miel",
+      price: 3.80,
+      description: "Leche cremosa con un delicado aroma de rosa y miel.",
+      tags: ["hot", "sweet"],
+      image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85",
+      available: true
+    },
+    {
+      id: "d4",
+      name: "Cold Brew cítrico",
+      price: 3.80,
+      description: "Café infusionado en frío con un toque refrescante.",
+      tags: ["cold", "strong"],
+      image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85",
+      available: true
+    },
+    {
+      id: "d5",
+      name: "Iced Spanish Latte",
+      price: 3.90,
+      description: "Espresso frío con leche cremosa y un toque dulce.",
+      tags: ["cold", "sweet"],
+      image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85",
+      available: true
+    },
+    {
+      id: "d6",
+      name: "Té verde con menta",
+      price: 2.40,
+      description: "Té verde, menta fresca y un toque de limón.",
+      tags: ["hot"],
+      image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85",
+      available: true
+    },
+    {
+      id: "d7",
+      name: "Mojito de dátil",
+      price: 3.90,
+      description: "Limón, menta y un toque de dulzura natural.",
+      tags: ["cold", "sweet"],
+      image: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85",
+      available: true
+    },
+    {
+      id: "d8",
+      name: "Doble espresso",
+      price: 3.20,
+      description: "Doble intensidad para quienes aman el café fuerte.",
+      tags: ["hot", "strong"],
+      image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85",
+      available: true
     }
+  ],
 
-    function applyColors() {
-      const root = document.documentElement;
+  offers: [
+    {
+      label: "Especial de la semana",
+      title: "Coffee Time",
+      description: "Disfruta de tu bebida favorita y convierte tu pausa en un momento especial."
+    },
+    {
+      label: "Descubre algo nuevo",
+      title: "Nuevos sabores",
+      description: "Explora nuestra selección de bebidas y encuentra una nueva favorita."
+    }
+  ],
 
-      Object.entries(CONFIG.colors).forEach(([key, value]) => {
-        root.style.setProperty("--" + key, value);
+  hours: [
+    { day: "Lunes - Viernes", time: "08:00 - 22:00" },
+    { day: "Sábado", time: "09:00 - 23:00" },
+    { day: "Domingo", time: "09:00 - 21:00" }
+  ]
+
+};
+
+/* =========================================================
+   MOTOR DEL SITIO
+========================================================= */
+
+const $ = id => document.getElementById(id);
+
+let currentFilter = "all";
+let selectedMood = null;
+let selectedDrink = null;
+
+function money(value) {
+  return new Intl.NumberFormat("es-ES", {
+    style:"currency",
+    currency:CONFIG.currency
+  }).format(value);
+}
+
+function applyColors() {
+  const root = document.documentElement;
+
+  const map = {
+    "--bg":CONFIG.colors.background,
+    "--bg2":CONFIG.colors.secondary,
+    "--card":CONFIG.colors.card,
+    "--ink":CONFIG.colors.text,
+    "--brown":CONFIG.colors.brown,
+    "--olive":CONFIG.colors.olive,
+    "--gold":CONFIG.colors.gold
+  };
+
+  Object.entries(map).forEach(([key,value]) => {
+    root.style.setProperty(key,value);
+  });
+}
+
+function setupContact() {
+  const cafe = CONFIG.cafe;
+  const contact = CONFIG.contact;
+
+  $("address").textContent = cafe.address;
+  $("phone").textContent = contact.phone;
+  $("email").textContent = contact.email;
+
+  const mapURL = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(cafe.address);
+
+  $("mapLink").href = mapURL;
+
+  const waURL = "https://wa.me/" + contact.whatsapp;
+
+  $("contactWhatsApp").href = waURL;
+  $("floatingWhatsapp").href = waURL;
+
+  $("footerText").textContent = CONFIG.text.footer;
+
+  $("year").textContent = new Date().getFullYear();
+
+  $("socials").innerHTML = "";
+
+  [
+    ["Instagram",contact.instagram],
+    ["Facebook",contact.facebook],
+    ["TikTok",contact.tiktok]
+  ].forEach(([name,url]) => {
+    if (!url) return;
+
+    const a = document.createElement("a");
+    a.textContent = name;
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    $("socials").appendChild(a);
+  });
+}
+
+function setupText() {
+  document.title = CONFIG.cafe.name + " | " + CONFIG.cafe.city;
+
+  $("heroEyebrow").textContent = CONFIG.text.heroEyebrow;
+  $("heroTitle").textContent = CONFIG.text.heroTitle;
+  $("heroDescription").textContent = CONFIG.text.heroDescription;
+
+  $("storyTitle").textContent = CONFIG.text.storyTitle;
+  $("storyText1").textContent = CONFIG.text.storyText1;
+  $("storyText2").textContent = CONFIG.text.storyText2;
+  $("storyQuote").textContent = CONFIG.text.storyQuote;
+
+  $("storyImage").src = CONFIG.images.story;
+}
+
+function renderMoods() {
+  const grid = $("moodGrid");
+  grid.innerHTML = "";
+
+  CONFIG.moods.forEach(mood => {
+    const button = document.createElement("button");
+    button.className = "mood";
+    button.type = "button";
+    button.dataset.mood = mood.id;
+    button.setAttribute("aria-pressed","false");
+
+    const icon = document.createElement("div");
+    icon.className = "ic";
+    icon.style.fontSize = "42px";
+    icon.style.color = "var(--olive)";
+    icon.textContent = mood.icon;
+
+    const title = document.createElement("b");
+    title.textContent = mood.name;
+
+    const description = document.createElement("span");
+    description.textContent = mood.description;
+
+    button.append(icon,title,description);
+
+    button.addEventListener("click",() => chooseMood(mood.id));
+
+    grid.appendChild(button);
+  });
+}
+
+function chooseMood(moodId) {
+  const mood = CONFIG.moods.find(x => x.id === moodId);
+  if (!mood) return;
+
+  const drink = CONFIG.drinks.find(x => x.id === mood.drinkId && x.available);
+  if (!drink) return;
+
+  selectedMood = moodId;
+  selectedDrink = drink.id;
+
+  document.querySelectorAll(".mood").forEach(button => {
+    button.setAttribute(
+      "aria-pressed",
+      button.dataset.mood === moodId ? "true" : "false"
+    );
+  });
+
+  document.documentElement.style.setProperty("--mood",mood.color);
+
+  $("rTitle").textContent = mood.title;
+  $("rMsg").textContent = mood.message;
+  $("rDesc").textContent = "Nuestra recomendación: " + drink.name + ". " + drink.description;
+  $("rPrice").textContent = money(drink.price);
+
+  $("rImage").src = drink.image;
+  $("rImage").alt = drink.name;
+
+  $("result").classList.remove("show");
+  void $("result").offsetWidth;
+  $("result").classList.add("show");
+}
+
+function renderFilters() {
+  const container = $("filters");
+  container.innerHTML = "";
+
+  CONFIG.filters.forEach(filter => {
+    const button = document.createElement("button");
+    button.className = "chip";
+    button.type = "button";
+    button.textContent = filter.name;
+    button.dataset.filter = filter.id;
+    button.setAttribute("aria-pressed",filter.id === "all" ? "true" : "false");
+
+    button.addEventListener("click",() => {
+      currentFilter = filter.id;
+
+      document.querySelectorAll(".chip").forEach(item => {
+        item.setAttribute(
+          "aria-pressed",
+          item.dataset.filter === currentFilter ? "true" : "false"
+        );
       });
-    }
 
-    function renderCafe() {
-      const cafe = CONFIG.cafe;
-      const text = CONFIG.text;
-
-      document.title = cafe.name + " | " + cafe.city;
-
-      setText("announcement", CONFIG.announcement);
-
-      $("logo").innerHTML = `${cafe.name.split(" ")[0]} <span>${cafe.name.split(" ").slice(1).join(" ")}</span>`;
-      $("footerLogo").innerHTML = $("logo").innerHTML;
-
-      setText("heroEyebrow", text.heroEyebrow);
-      setText("heroTitle", text.heroTitle);
-      setText("heroDescription", text.heroDescription);
-
-      setText("storyTitle", text.storyTitle);
-      setText("storyDescription", text.storyDescription);
-      setText("storyQuote", text.storyQuote);
-
-      setText("footerText", text.footerText);
-      setText("footerName", cafe.name);
-      setText("year", new Date().getFullYear());
-
-      $("address").textContent = cafe.address;
-      $("phone").textContent = CONFIG.contact.phone;
-      $("email").textContent = CONFIG.contact.email;
-
-      $("heroEyebrow").textContent += " · " + cafe.city;
-
-      $("hero").style.backgroundImage = `url("${CONFIG.images.hero}")`;
-      $("storyImage").src = CONFIG.images.story;
-
-      const number = cleanPhone(CONFIG.contact.whatsapp);
-      const message = encodeURIComponent("Hola, me gustaría obtener información sobre Mood Café.");
-
-      const whatsappUrl = `https://wa.me/${number}?text=${message}`;
-
-      $("whatsappButton").href = whatsappUrl;
-      $("floatingWhatsapp").href = whatsappUrl;
-
-      const mapQuery = encodeURIComponent(cafe.address);
-      $("mapButton").href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-
-      if (!CONFIG.settings.showStory) {
-        $("nosotros").classList.add("hidden");
-      }
-
-      if (!CONFIG.settings.showGallery) {
-        $("galeria").classList.add("hidden");
-      }
-
-      if (!CONFIG.settings.showOffers) {
-        $("ofertas").classList.add("hidden");
-      }
-
-      if (!CONFIG.settings.showMoods) {
-        document.querySelector(".moods").classList.add("hidden");
-      }
-    }
-
-    function renderMoods() {
-      $("moodGrid").innerHTML = CONFIG.moods.map(mood => `
-        <article class="mood-card">
-          <div class="mood-icon">${mood.icon}</div>
-          <h3>${mood.name}</h3>
-          <p>${mood.description}</p>
-        </article>
-      `).join("");
-    }
-
-    function renderDrinks() {
-      const drinks = CONFIG.drinks.filter(drink => drink.available);
-
-      $("menuGrid").innerHTML = drinks.map(drink => `
-        <article class="drink-card">
-          <img
-            src="${drink.image}"
-            alt="${drink.name}"
-            loading="lazy"
-          >
-
-          <div class="drink-info">
-            <div class="drink-top">
-              <h3>${drink.name}</h3>
-              <span class="price">${Number(drink.price).toFixed(2)} ${CONFIG.settings.currency}</span>
-            </div>
-
-            <p>${drink.description}</p>
-            <span class="category">${drink.category}</span>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function renderOffers() {
-      $("offerGrid").innerHTML = CONFIG.offers.map(offer => `
-        <article class="offer-card">
-          <small>${offer.label}</small>
-          <h3>${offer.title}</h3>
-          <p>${offer.description}</p>
-        </article>
-      `).join("");
-    }
-
-    function renderGallery() {
-      $("galleryGrid").innerHTML = CONFIG.images.gallery.map((image, index) => `
-        <img
-          src="${image}"
-          alt="Mood Café - Fotografía ${index + 1}"
-          loading="lazy"
-        >
-      `).join("");
-    }
-
-    function renderHours() {
-      $("hoursList").innerHTML = CONFIG.hours.map(item => `
-        <div class="hours-row">
-          <span>${item.day}</span>
-          <span>${item.time}</span>
-        </div>
-      `).join("");
-    }
-
-    function renderSocials() {
-      const socials = [
-        ["Instagram", CONFIG.contact.instagram],
-        ["Facebook", CONFIG.contact.facebook],
-        ["TikTok", CONFIG.contact.tiktok]
-      ];
-
-      $("socials").innerHTML = socials
-        .filter(item => item[1])
-        .map(item => `
-          <a href="${item[1]}" target="_blank" rel="noopener">
-            ${item[0]}
-          </a>
-        `).join("");
-    }
-
-    function init() {
-      applyColors();
-      renderCafe();
-      renderMoods();
       renderDrinks();
-      renderOffers();
-      renderGallery();
-      renderHours();
-      renderSocials();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+function renderDrinks() {
+  const grid = $("menuGrid");
+  grid.innerHTML = "";
+
+  const drinks = CONFIG.drinks.filter(drink => {
+    if (!drink.available) return false;
+
+    if (currentFilter === "all") return true;
+
+    return drink.tags.includes(currentFilter);
+  });
+
+  drinks.forEach(drink => {
+    const article = document.createElement("article");
+    article.className = "drink";
+    article.id = drink.id;
+
+    if (selectedDrink === drink.id) {
+      article.classList.add("hl");
     }
 
-    init();
-  </script>
+    const image = document.createElement("img");
+    image.src = drink.image;
+    image.alt = drink.name;
+    image.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "drink-info";
+
+    const top = document.createElement("div");
+    top.className = "top";
+
+    const title = document.createElement("h3");
+    title.textContent = drink.name;
+
+    const price = document.createElement("span");
+    price.className = "p";
+    price.textContent = money(drink.price);
+
+    top.append(title,price);
+
+    const description = document.createElement("p");
+    description.textContent = drink.description;
+
+    const tags = document.createElement("div");
+    tags.className = "tags";
+
+    drink.tags.forEach(tag => {
+      const item = document.createElement("i");
+      item.textContent = CONFIG.tagNames[tag] || tag;
+      tags.appendChild(item);
+    });
+
+    info.append(top,description,tags);
+    article.append(image,info);
+    grid.appendChild(article);
+  });
+
+  if (drinks.length === 0) {
+    grid.textContent = "No hay bebidas disponibles en esta categoría.";
+  }
+}
+
+function renderOffers() {
+  const grid = $("offerGrid");
+  grid.innerHTML = "";
+
+  CONFIG.offers.forEach(offer => {
+    const article = document.createElement("article");
+    article.className = "offer-card";
+
+    const label = document.createElement("small");
+    label.textContent = offer.label;
+
+    const title = document.createElement("h3");
+    title.textContent = offer.title;
+
+    const description = document.createElement("p");
+    description.textContent = offer.description;
+
+    article.append(label,title,description);
+    grid.appendChild(article);
+  });
+}
+
+function renderGallery() {
+  const grid = $("galleryGrid");
+  grid.innerHTML = "";
+
+  CONFIG.images.gallery.forEach((url,index) => {
+    const image = document.createElement("img");
+    image.src = url;
+    image.alt = "Mood Café - Imagen " + (index + 1);
+    image.loading = "lazy";
+    grid.appendChild(image);
+  });
+}
+
+function renderHours() {
+  const container = $("hoursList");
+  container.innerHTML = "";
+
+  CONFIG.hours.forEach(item => {
+    const row = document.createElement("p");
+    row.style.marginBottom = "8px";
+    row.textContent = item.day + ": " + item.time;
+    container.appendChild(row);
+  });
+}
+
+function setupBooking() {
+  const today = new Date();
+  const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().slice(0,10);
+
+  $("bDate").min = localDate;
+  $("bDate").value = localDate;
+
+  $("bookForm").addEventListener("submit",event => {
+    event.preventDefault();
+
+    const name = $("bName").value.trim();
+    const date = $("bDate").value;
+    const time = $("bTime").value;
+    const people = $("bN").value;
+
+    if (!name || !date || !time) return;
+
+    const formattedDate = new Date(date + "T12:00:00")
+      .toLocaleDateString("es-ES",{
+        weekday:"long",
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+      });
+
+    const message =
+      "Hola, quiero solicitar una reserva en Mood Café.%0A%0A" +
+      "Nombre: " + encodeURIComponent(name) + "%0A" +
+      "Fecha: " + encodeURIComponent(formattedDate) + "%0A" +
+      "Hora: " + encodeURIComponent(time) + "%0A" +
+      "Personas: " + encodeURIComponent(people) + "%0A%0A" +
+      "Espero vuestra confirmación. Gracias.";
+
+    const url = "https://wa.me/" + CONFIG.contact.whatsapp + "?text=" + message;
+
+    $("ok").innerHTML = "";
+
+    const text = document.createElement("p");
+    text.textContent = "Tu solicitud está preparada. Envíala por WhatsApp para que el equipo pueda confirmar tu reserva.";
+
+    const link = document.createElement("a");
+    link.className = "btn";
+    link.style.marginTop = "12px";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Enviar por WhatsApp";
+
+    $("ok").append(text,link);
+    $("ok").classList.add("show");
+  });
+}
+
+function setupCup() {
+  const tilt = $("cupTilt");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  window.addEventListener("pointermove",event => {
+    const x = event.clientX / window.innerWidth - .5;
+    const y = event.clientY / window.innerHeight - .5;
+
+    tilt.style.transform =
+      `rotate(${x * 8}deg) translate(${x * 10}px,${y * 8}px)`;
+  });
+}
+
+$("rGo").addEventListener("click",() => {
+  currentFilter = "all";
+
+  document.querySelectorAll(".chip").forEach(button => {
+    button.setAttribute(
+      "aria-pressed",
+      button.dataset.filter === "all" ? "true" : "false"
+    );
+  });
+
+  renderDrinks();
+
+  if (selectedDrink) {
+    setTimeout(() => {
+      const item = $(selectedDrink);
+      if (item) item.scrollIntoView({behavior:"smooth",block:"center"});
+    },100);
+  }
+});
+
+function init() {
+  applyColors();
+  setupText();
+  setupContact();
+  renderMoods();
+  renderFilters();
+  renderDrinks();
+  renderOffers();
+  renderGallery();
+  renderHours();
+  setupBooking();
+  setupCup();
+}
+
+init();
+
+</script>
 
 </body>
 </html>
