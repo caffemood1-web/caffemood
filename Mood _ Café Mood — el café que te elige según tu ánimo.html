@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mood | Café Mood — el café que te elige según tu ánimo</title>
+<meta name="claude:search" content="Sitio web de una cafetería llamada Mood (Café Mood). Pregunta al visitante cómo está hoy y le sugiere una bebida según su ánimo. Incluye carta con filtros, la historia del café y reserva de mesa por WhatsApp. Colores cálidos marrón, oliva y dorado, con una taza SVG que sigue el cursor. También disponible en árabe.">
+<meta name="description" content="Mood: una cafetería que elige tu bebida según cómo te sientes hoy. Mira la carta y reserva tu mesa en tres clics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== المتغيرات ===== */
+:root{
+  --bg:#f6efe2; --bg2:#ece1cc; --card:#fffaf0; --ink:#2b1b14; --muted:#6b5446;
+  --brown:#4a2c1d; --olive:#5d6a2f; --olive-d:#3f4a1c; --gold:#b98a2e; --line:#d9c9a8;
+  --mood:#f6efe2; /* لون المزاج يتغير عبر JS */
+  --radius:22px;
+  --f-head:'Reem Kufi','Noto Kufi Arabic',Tahoma,sans-serif;
+  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1d130e;--bg2:#271a13;--card:#2e2018;--ink:#f3e8d4;--muted:#c4af93;--brown:#e7cfae;--olive:#a7b86a;--olive-d:#c9d68e;--gold:#d9a948;--line:#4a3628;--mood:#1d130e}
+}
+:root[data-theme="dark"]{--bg:#1d130e;--bg2:#271a13;--card:#2e2018;--ink:#f3e8d4;--muted:#c4af93;--brown:#e7cfae;--olive:#a7b86a;--olive-d:#c9d68e;--gold:#d9a948;--line:#4a3628;--mood:#1d130e}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;height:auto}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:var(--f-body);font-size:18px;line-height:1.8;color:var(--ink);
+  background:linear-gradient(180deg,var(--mood) 0,var(--bg) 900px) var(--bg);background-color:var(--bg);
+  transition:background .8s ease}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3{font-family:var(--f-head);line-height:1.3;color:var(--brown)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:52ch;margin-bottom:32px}
+
+/* ===== التنقل ===== */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.logo{font-family:var(--f-head);font-weight:700;font-size:22px;color:var(--brown);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;color:var(--muted)}
+.links a:hover{background:var(--bg2);color:var(--ink)}
+.links a.cta{background:var(--olive);color:#fff}
+
+/* ===== الأزرار ===== */
+.btn{display:inline-block;border:0;cursor:pointer;font:600 18px var(--f-body);padding:15px 30px;border-radius:999px;background:var(--olive);color:#fff;text-decoration:none;transition:transform .2s,background .2s;min-height:52px}
+.btn:hover{background:var(--olive-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--brown);box-shadow:inset 0 0 0 2px var(--gold)}
+
+/* ===== الواجهة الرئيسية ===== */
+.hero{padding:48px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,84px);margin-bottom:14px;animation:rise .9s ease both}
+.hero p{font-size:20px;color:var(--muted);max-width:30ch;margin-bottom:28px;animation:rise .9s .15s ease both}
+.hero .btn{animation:rise .9s .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.cup-box{display:grid;place-items:center}
+#cup{width:min(380px,80vw);height:auto;overflow:visible;filter:drop-shadow(0 24px 24px rgba(43,27,20,.22))}
+#cupTilt{transform-box:fill-box;transform-origin:50% 90%;transition:transform .25s ease-out}
+.steam path{stroke:var(--gold);stroke-width:5;stroke-linecap:round;fill:none;opacity:0;animation:steam 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.2s}.steam path:nth-child(3){animation-delay:2.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(14px)}35%{opacity:.8}100%{opacity:0;transform:translateY(-22px)}}
+
+/* ===== المزاج ===== */
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mood{all:unset;cursor:pointer;box-sizing:border-box;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:28px 22px;display:flex;flex-direction:column;gap:10px;min-height:190px;transition:transform .25s,border-color .25s}
+.mood:hover{transform:translateY(-4px);border-color:var(--gold)}
+.mood[aria-pressed="true"]{border-color:var(--olive);box-shadow:0 0 0 3px color-mix(in srgb,var(--olive) 30%,transparent)}
+.mood .ic{width:54px;height:54px}
+.mood b{font:700 24px var(--f-head);color:var(--brown)}
+.mood span{color:var(--muted);font-size:16px}
+#result{margin-top:24px;background:var(--brown);color:#fbf3e3;border-radius:var(--radius);padding:30px;display:none;grid-template-columns:1fr auto;gap:20px;align-items:center}
+#result.show{display:grid;animation:rise .6s ease both}
+#result h3{color:var(--gold);font-size:26px;margin-bottom:6px}
+#result p{margin-bottom:4px}
+#result .price{font:700 28px var(--f-head);color:var(--gold)}
+#result .btn{background:var(--gold);color:#2b1b14}
+
+/* ===== القائمة ===== */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);font:500 17px var(--f-body);padding:9px 20px;border-radius:999px;cursor:pointer;min-height:46px}
+.chip[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.drink{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:6px}
+.drink .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.drink h3{font-size:22px}
+.drink .p{font:700 19px var(--f-head);color:var(--gold);white-space:nowrap}
+.drink p{color:var(--muted);font-size:16px;line-height:1.7}
+.tags{margin-top:auto;padding-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:14px;background:var(--bg2);border-radius:999px;padding:2px 12px;color:var(--muted)}
+.drink.hl{border-color:var(--olive);box-shadow:0 0 0 3px color-mix(in srgb,var(--olive) 30%,transparent)}
+
+/* ===== القصة ===== */
+.story{background:var(--bg2)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story p{margin-bottom:14px;color:var(--muted);max-width:46ch}
+.story q{display:block;font:500 28px/1.5 var(--f-head);color:var(--olive);quotes:none;border-inline-start:4px solid var(--gold);padding-inline-start:20px}
+
+/* ===== الحجز ===== */
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:720px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:16px}
+input,select{font:400 18px var(--f-body);padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:52px}
+input:focus,select:focus{border-color:var(--olive);outline:none}
+form .full{grid-column:1/-1}
+#ok{display:none;grid-column:1/-1;background:color-mix(in srgb,var(--olive) 18%,transparent);border-radius:14px;padding:16px;color:var(--ink);font-weight:500}
+#ok.show{display:block;animation:rise .5s ease both}
+
+/* ===== التواصل ===== */
+.contact .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact div.c{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.contact h3{font-size:20px;margin-bottom:6px}
+.contact p{color:var(--muted);font-size:16px}
+footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:15px}
+
+@media (max-width:760px){
+  body{font-size:17px} section{padding:52px 0}
+  .hero .wrap,.story .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero{padding-top:28px} .cup-box{order:-1}
+  .moods{grid-template-columns:1fr} .mood{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .mood .ic{flex:none} #result{grid-template-columns:1fr}
+  form{grid-template-columns:1fr;padding:20px}
+  nav .wrap{gap:8px} .logo{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="التنقل الرئيسي"><div class="wrap">
+  <a class="logo" href="#home">Mood</a>
+  <div class="links">
+    <a href="#home">الرئيسية</a><a href="#mood">المزاج</a><a href="#menu">القائمة</a>
+    <a href="#story">قصتنا</a><a href="#book" class="cta">احجز طاولة</a><a href="#contact">تواصل</a>
+  </div>
+  
+</div></nav>
+
+<header class="hero" id="home"><div class="wrap">
+  <div>
+    <h1>كيف حالك اليوم؟</h1>
+    <p>في مزاج لا نسألك ماذا تشرب، بل نسألك كيف تشعر، ثم نختار لك فنجانك.</p>
+    <a class="btn" href="#mood">اختر مزاجك</a>
+  </div>
+  <div class="cup-box" aria-hidden="true">
+    <!-- فنجان SVG يميل بلطف مع المؤشر -->
+    <svg id="cup" viewBox="0 0 300 260">
+      <g id="cupTilt">
+        <g class="steam"><path d="M110 70 q-14 -18 0 -36 q14 -18 0 -36"/><path d="M150 70 q-14 -18 0 -36 q14 -18 0 -36"/><path d="M190 70 q-14 -18 0 -36 q14 -18 0 -36"/></g>
+        <ellipse cx="150" cy="226" rx="128" ry="24" fill="#d9c9a8"/>
+        <ellipse cx="150" cy="220" rx="108" ry="18" fill="#efe3c9"/>
+        <path d="M232 112 h22 a32 32 0 0 1 0 64 h-30" fill="none" stroke="#4a2c1d" stroke-width="14" stroke-linecap="round"/>
+        <path d="M62 100 h176 v46 a88 74 0 0 1 -176 0 z" fill="#4a2c1d"/>
+        <path d="M62 118 h176" stroke="#b98a2e" stroke-width="5"/>
+        <ellipse cx="150" cy="100" rx="88" ry="20" fill="#2b1b14"/>
+        <ellipse cx="150" cy="102" rx="74" ry="14" fill="#7a4a2c"/>
+        <path d="M128 102 q22 -10 44 0 q-22 8 -44 0z" fill="#e8d3ab" opacity=".85"/>
+        <circle cx="104" cy="168" r="6" fill="#5d6a2f"/><circle cx="150" cy="184" r="6" fill="#5d6a2f"/><circle cx="196" cy="168" r="6" fill="#5d6a2f"/>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<section id="mood"><div class="wrap">
+  <h2>اختر مزاجك</h2>
+  <p class="lead">اضغط على ما يشبه حالك الآن، وسنقترح عليك مشروبًا واحدًا فقط.</p>
+  <div class="moods" role="group" aria-label="اختر مزاجك">
+    <button class="mood" data-m="focus" aria-pressed="false">
+      <svg class="ic" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#5d6a2f" stroke-width="3"/><circle cx="27" cy="27" r="12" fill="none" stroke="#b98a2e" stroke-width="3"/><circle cx="27" cy="27" r="4" fill="#4a2c1d"/></svg>
+      <b>محتاج تركيز</b><span>يوم مليء بالمهام وتريد صفاء ذهن.</span>
+    </button>
+    <button class="mood" data-m="calm" aria-pressed="false">
+      <svg class="ic" viewBox="0 0 54 54" aria-hidden="true"><path d="M6 20 q10 -10 21 0 t21 0 M6 32 q10 -10 21 0 t21 0 M6 44 q10 -10 21 0 t21 0" fill="none" stroke="#5d6a2f" stroke-width="3" stroke-linecap="round"/></svg>
+      <b>مزاج هادئ</b><span>تريد أن تبطئ قليلًا وتستمتع بالجلسة.</span>
+    </button>
+    <button class="mood" data-m="fresh" aria-pressed="false">
+      <svg class="ic" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 6 C44 20 44 34 27 48 C10 34 10 20 27 6z" fill="none" stroke="#5d6a2f" stroke-width="3"/><path d="M27 16 V42" stroke="#b98a2e" stroke-width="3" stroke-linecap="round"/></svg>
+      <b>أريد شيئًا منعشًا</b><span>الجو حار أو تحتاج دفعة خفيفة.</span>
+    </button>
+  </div>
+  <div id="result" aria-live="polite">
+    <div>
+      <h3 id="rTitle"></h3><p id="rMsg"></p><p id="rDesc"></p>
+    </div>
+    <div style="text-align:center"><div class="price" id="rPrice"></div><a class="btn" href="#menu" id="rGo">شاهد في القائمة</a></div>
+  </div>
+</div></section>
+
+<section id="menu" style="background:var(--bg2)"><div class="wrap">
+  <h2>قائمة النكهات</h2>
+  <p class="lead">كل مشروب يُحضَّر عند الطلب. اختر نوعًا لتضييق القائمة.</p>
+  <div class="filters" role="group" aria-label="فلترة المشروبات">
+    <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-f="hot" aria-pressed="false">ساخن</button>
+    <button class="chip" data-f="cold" aria-pressed="false">بارد</button>
+    <button class="chip" data-f="sweet" aria-pressed="false">حلو</button>
+    <button class="chip" data-f="strong" aria-pressed="false">قوي</button>
+  </div>
+  <div class="menu" id="menuGrid"></div>
+</div></section>
+
+<section class="story" id="story"><div class="wrap">
+  <div>
+    <h2>قصة المقهى</h2>
+    <p>بدأ مزاج من طاولة واحدة في زاوية بيت قديم، وصاحبه يلاحظ أن الناس لا يطلبون القهوة نفسها كل يوم. من يأتي مرهقًا يريد شيئًا، ومن يأتي فرحًا يريد شيئًا آخر.</p>
+    <p>فصار أول سؤال نطرحه عند الباب: كيف حالك؟ ثم نحضّر الفنجان الذي يشبه جوابك. نحمّص حبوبنا كل أسبوع، ونقدّم التمر مع القهوة العربية كما تعلّمنا من الجدّات.</p>
+  </div>
+  <q>القهوة ليست مشروبًا فقط، بل طريقة لنقول للضيف: أنت هنا بين أهلك.</q>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <h2>احجز طاولة</h2>
+  <p class="lead">أربعة حقول فقط، ونحن نحتفظ لك بمكانك.</p>
+  <form id="bookForm">
+    <label class="full">الاسم<input id="bName" required autocomplete="name" placeholder="مثال: ليان العتيبي"></label>
+    <label>التاريخ<input id="bDate" type="date" required></label>
+    <label>الوقت<input id="bTime" type="time" required value="18:00"></label>
+    <label class="full">عدد الأشخاص
+      <select id="bN"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 أو أكثر</option></select>
+    </label>
+    <button class="btn full" type="submit">تأكيد الحجز</button>
+    <div id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div class="c"><h3>العنوان</h3><p>شارع الورّاقين، حي الياسمين<br>الرياض، المملكة العربية السعودية</p></div>
+  <div class="c"><h3>ساعات العمل</h3><p>يوميًا من 7:00 صباحًا<br>حتى 12:00 منتصف الليل</p></div>
+  <div class="c"><h3>تواصل معنا</h3><p>هاتف: 011 555 0123<br>hello@cafemood.example</p></div>
+</div></section>
+
+<footer>© 2026 مزاج · Café Mood — جميع المعلومات في هذه الصفحة تجريبية.</footer>
+
+<script>
+/* ===== بيانات المشروبات ===== */
+const DRINKS=[
+ {id:'d1',n:'إسبريسو الفجر',p:2.5,d:'جرعة مركّزة من حبوب إثيوبية بنكهة الكاكاو.',t:['hot','strong']},
+ {id:'d2',n:'قهوة عربية بالهيل',p:2.2,d:'قهوة خفيفة بالهيل والزعفران مع تمرتين.',t:['hot']},
+ {id:'d3',n:'لاتيه الورد والعسل',p:4.2,d:'حليب مبخّر بماء الورد وعسل السدر.',t:['hot','sweet']},
+ {id:'d4',n:'كولد برو الحمضيات',p:3.8,d:'قهوة مخمّرة ١٨ ساعة مع قشر البرتقال.',t:['cold','strong']},
+ {id:'d5',n:'آيس سبانش بالقرفة',p:4,d:'حليب مكثّف وقرفة فوق إسبريسو مثلج.',t:['cold','sweet']},
+ {id:'d6',n:'شاي النعناع الأخضر',p:2.4,d:'نعناع طازج وشاي أخضر وقطرة ليمون.',t:['hot']},
+ {id:'d7',n:'موهيتو التمر',p:4,d:'ليمون ونعناع وشراب تمر خفيف مع صودا.',t:['cold','sweet']},
+ {id:'d8',n:'دبل أسود',p:3.2,d:'قهوة مختصة مضاعفة لمن يريد القوة كاملة.',t:['hot','strong']}
+];
+const L={hot:'ساخن',cold:'بارد',sweet:'حلو',strong:'قوي'};
+const MOODS={
+ focus:{c:'#e3dcc0',title:'مرحبًا بصاحب الهدف',msg:'اليوم يحتاج رأسًا صافيًا، وعندنا ما يعينك.',pick:'d1'},
+ calm:{c:'#efe1cf',title:'أهلًا بك على مهلك',msg:'لا استعجال هنا، خذ مقعدًا قرب النافذة.',pick:'d3'},
+ fresh:{c:'#dfe6c8',title:'أهلًا بالنشاط',msg:'نبدأ بشيء بارد يوقظ الحواس.',pick:'d4'}
+};
+
+/* ===== رسم القائمة والفلترة ===== */
+const grid=document.getElementById('menuGrid');
+function render(f='all',hl=''){
+  grid.innerHTML=DRINKS.filter(x=>f==='all'||x.t.includes(f)).map(x=>
+   `<article class="drink${x.id===hl?' hl':''}" id="${x.id}"><div class="top"><h3>${x.n}</h3><span class="p">${x.p} ر.س</span></div><p>${x.d}</p><div class="tags">${x.t.map(t=>`<i>${L[t]}</i>`).join('')}</div></article>`).join('');
+}
+render();
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  render(b.dataset.f);
+});
+
+/* ===== اختيار المزاج ===== */
+let picked='';
+document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{
+  const m=MOODS[b.dataset.m], d=DRINKS.find(x=>x.id===m.pick); picked=d.id;
+  document.querySelectorAll('.mood').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  const dark=document.documentElement.dataset.theme==='dark'||(matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light');
+  if(!dark)document.documentElement.style.setProperty('--mood',m.c);
+  rTitle.textContent=m.title; rMsg.textContent=m.msg;
+  rDesc.innerHTML='نقترح عليك: <b>'+d.n+'</b> — '+d.d; rPrice.textContent=d.p+' ر.س';
+  result.classList.remove('show'); void result.offsetWidth; result.classList.add('show');
+});
+rGo.onclick=()=>{render('all',picked);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'))};
+
+/* ===== الفنجان يتفاعل مع المؤشر ===== */
+const tilt=document.getElementById('cupTilt');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  addEventListener('pointermove',e=>{
+    const x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5);
+    tilt.style.transform=`rotate(${x*8}deg) translate(${x*10}px,${y*8}px)`;
+  });
+}
+
+/* ===== الحجز (تأكيد وهمي) ===== */
+const d=new Date(); bDate.min=bDate.value=d.toISOString().slice(0,10);
+bookForm.onsubmit=e=>{
+  e.preventDefault();
+  const dt=new Date(bDate.value).toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
+  ok.textContent=`تم حجز طاولة باسم ${bName.value} لـ ${bN.value} أشخاص يوم ${dt} الساعة ${bTime.value}. ننتظرك!`;
+  ok.classList.add('show');
+};
+</script>
+<script>
+/* ===== اللغة الإسبانية + الحجز الحقيقي ===== */
+const WA='34600000000'; /* استبدله برقم واتساب المقهى (مع رمز الدولة بدون +) */
+const ES={
+'الرئيسية':'Inicio','المزاج':'Ánimo','القائمة':'Carta','قصتنا':'Nuestra historia','احجز طاولة':'Reservar mesa','تواصل':'Contacto',
+'كيف حالك اليوم؟':'¿Cómo estás hoy?',
+'في مزاج لا نسألك ماذا تشرب، بل نسألك كيف تشعر، ثم نختار لك فنجانك.':'En Mood no te preguntamos qué quieres beber, sino cómo te sientes, y elegimos tu taza.',
+'اختر مزاجك':'Elige tu ánimo',
+'اضغط على ما يشبه حالك الآن، وسنقترح عليك مشروبًا واحدًا فقط.':'Toca lo que más se parezca a tu estado y te sugeriremos una sola bebida.',
+'محتاج تركيز':'Necesito concentrarme','يوم مليء بالمهام وتريد صفاء ذهن.':'Un día lleno de tareas y quieres la mente clara.',
+'مزاج هادئ':'Ánimo tranquilo','تريد أن تبطئ قليلًا وتستمتع بالجلسة.':'Quieres ir más despacio y disfrutar del momento.',
+'أريد شيئًا منعشًا':'Quiero algo refrescante','الجو حار أو تحتاج دفعة خفيفة.':'Hace calor o necesitas un empujón suave.',
+'شاهد في القائمة':'Ver en la carta',
+'الكل':'Todo','ساخن':'Caliente','بارد':'Frío','حلو':'Dulce','قوي':'Fuerte',
+'قائمة النكهات':'Carta de sabores','كل مشروب يُحضَّر عند الطلب. اختر نوعًا لتضييق القائمة.':'Cada bebida se prepara al momento. Elige un tipo para filtrar la carta.',
+'قصة المقهى':'La historia del café',
+'بدأ مزاج من طاولة واحدة في زاوية بيت قديم، وصاحبه يلاحظ أن الناس لا يطلبون القهوة نفسها كل يوم. من يأتي مرهقًا يريد شيئًا، ومن يأتي فرحًا يريد شيئًا آخر.':'Mood nació con una sola mesa en el rincón de una casa antigua. Su dueño notó que la gente no pide el mismo café cada día: quien llega cansado quiere una cosa, quien llega feliz, otra.',
+'فصار أول سؤال نطرحه عند الباب: كيف حالك؟ ثم نحضّر الفنجان الذي يشبه جوابك. نحمّص حبوبنا كل أسبوع، ونقدّم التمر مع القهوة العربية كما تعلّمنا من الجدّات.':'Así, la primera pregunta en la puerta es: ¿cómo estás? Y preparamos la taza que se parece a tu respuesta. Tostamos nuestros granos cada semana y servimos dátiles con el café árabe, como aprendimos de las abuelas.',
+'القهوة ليست مشروبًا فقط، بل طريقة لنقول للضيف: أنت هنا بين أهلك.':'El café no es solo una bebida, es una forma de decirle al invitado: estás entre los tuyos.',
+'أربعة حقول فقط، ونحن نحتفظ لك بمكانك.':'Solo cuatro campos y te guardamos tu sitio.',
+'الاسم':'Nombre','التاريخ':'Fecha','الوقت':'Hora','عدد الأشخاص':'Número de personas','تأكيد الحجز':'Confirmar reserva',
+'العنوان':'Dirección','شارع الورّاقين، حي الياسمين':'Calle de los Libreros, 12, barrio de Malasaña','الرياض، المملكة العربية السعودية':'28004 Madrid, España',
+'ساعات العمل':'Horario','يوميًا من 7:00 صباحًا':'Todos los días desde las 7:00','حتى 12:00 منتصف الليل':'hasta las 24:00',
+'تواصل معنا':'Contáctanos','هاتف: 011 555 0123':'Teléfono: +34 910 55 01 23',
+'© 2026 مزاج · Café Mood — جميع المعلومات في هذه الصفحة تجريبية.':'© 2026 Mood · Café Mood — Toda la información de esta página es de ejemplo.',
+'7 أو أكثر':'7 o más'
+};
+const DES={d1:['Espresso del amanecer','Un trago concentrado de granos etíopes con notas de cacao.'],d2:['Café árabe con cardamomo','Café suave con cardamomo y azafrán, con dos dátiles.'],d3:['Latte de rosa y miel','Leche vaporizada con agua de rosas y miel de sidr.'],d4:['Cold brew cítrico','Café macerado 18 horas con piel de naranja.'],d5:['Spanish latte con canela','Leche condensada y canela sobre espresso con hielo.'],d6:['Té verde con menta','Menta fresca, té verde y una gota de limón.'],d7:['Mojito de dátil','Limón, menta y sirope suave de dátil con soda.'],d8:['Doble negro','Café de especialidad doble para quien quiere toda la fuerza.']};
+const LES={hot:'Caliente',cold:'Frío',sweet:'Dulce',strong:'Fuerte'};
+const MES={focus:['Bienvenido, persona con meta','Hoy necesitas la mente clara, y te ayudamos.'],calm:['Bienvenido, sin prisa','Aquí no hay apuro, siéntate junto a la ventana.'],fresh:['Bienvenida, energía','Empecemos con algo frío que despierte los sentidos.']};
+let lang='ar',curF='all',curMood='';
+const orig=new Map(),origAttr=new Map();
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style')?NodeFilter.FILTER_REJECT:(n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)});
+const staticNodes=[];while(walker.nextNode()){const n=walker.currentNode;if(ES[n.nodeValue.trim()])staticNodes.push([n,n.nodeValue]);}
+const PH={bName:['مثال: ليان العتيبي','Ej.: Lian Alotaibi']};
+const MT=['مزاج | Café Mood — قهوة تختارك حسب حالك','Mood | Café Mood — el café que te elige según tu ánimo'];
+function price(x){return x.p.toLocaleString('es-ES',{style:'currency',currency:'EUR'})}
+render=function(f='all',hl=''){
+  curF=f;
+  grid.innerHTML=DRINKS.filter(x=>f==='all'||x.t.includes(f)).map(x=>{
+    const nm=lang==='es'?DES[x.id][0]:x.n,ds=lang==='es'?DES[x.id][1]:x.d;
+    return `<article class="drink${x.id===hl?' hl':''}" id="${x.id}"><div class="top"><h3>${nm}</h3><span class="p">${price(x)}</span></div><p>${ds}</p><div class="tags">${x.t.map(t=>`<i>${lang==='es'?LES[t]:L[t]}</i>`).join('')}</div></article>`}).join('');
+};
+function showMood(k,anim){
+  const m=MOODS[k],d=DRINKS.find(x=>x.id===m.pick);picked=d.id;curMood=k;
+  const es=lang==='es';
+  rTitle.textContent=es?MES[k][0]:m.title;rMsg.textContent=es?MES[k][1]:m.msg;
+  rDesc.textContent='';const b=document.createElement('b');b.textContent=es?DES[d.id][0]:d.n;
+  rDesc.append(es?'Te sugerimos: ':'نقترح عليك: ',b,' — '+(es?DES[d.id][1]:d.d));
+  rPrice.textContent=price(d);
+  if(anim){result.classList.remove('show');void result.offsetWidth;result.classList.add('show');}
+}
+document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.mood').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  const m=MOODS[b.dataset.m];
+  const dark=document.documentElement.dataset.theme==='dark'||(matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light');
+  if(!dark)document.documentElement.style.setProperty('--mood',m.c);
+  showMood(b.dataset.m,true);
+});
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b));render(b.dataset.f);
+});
+rGo.onclick=()=>{render('all',picked);document.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f==='all'))};
+function setLang(l){
+  lang=l;const es=l==='es',r=document.documentElement;
+  r.lang=l;r.dir=es?'ltr':'rtl';
+  staticNodes.forEach(([n,o])=>{n.nodeValue=es?o.replace(o.trim(),ES[o.trim()]):o});
+  bName.placeholder=PH.bName[es?1:0];document.title=MT[es?1:0];
+  
+  render(curF);if(curMood)showMood(curMood,false);
+  ok.classList.remove('show');
+}
+
+setLang('es'); /* الإسبانية هي اللغة الأصلية للموقع */
+/* حفظ الحجز في قاعدة البيانات (إن كانت متاحة) ثم تأكيده عبر واتساب */
+let db=null;
+(async()=>{try{if(window.claude&&claude.use)db=await claude.use('db')}catch(e){}})();
+bookForm.onsubmit=async e=>{
+  e.preventDefault();
+  const es=lang==='es',loc=es?'es-ES':'ar-SA';
+  const dt=new Date(bDate.value+'T12:00:00').toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'});
+  const rec={name:bName.value,date:bDate.value,time:bTime.value,people:bN.value,at:new Date().toISOString()};
+  if(db){try{await db.doc('bookings/b'+Date.now()).set(rec)}catch(err){}}
+  const msg=es?`Reserva: ${rec.name}, ${rec.people} personas, ${dt} a las ${rec.time}.`:`حجز: ${rec.name}، ${rec.people} أشخاص، ${dt} الساعة ${rec.time}.`;
+  ok.textContent=es?'Solicitud lista. Pulsa el botón para enviarla por WhatsApp y confirmar tu mesa.':'تم تجهيز طلبك. اضغط الزر لإرساله عبر واتساب وتأكيد طاولتك.';
+  const a=document.createElement('a');a.className='btn';a.style.marginTop='12px';
+  a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';
+  a.textContent=es?'Enviar por WhatsApp':'إرسال عبر واتساب';
+  ok.append(document.createElement('br'),a);ok.classList.add('show');
+};
+</script>
+</body>
+</html>
