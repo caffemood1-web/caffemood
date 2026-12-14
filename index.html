@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171713">
+  <meta name="description" content="Mood Café - Tu momento, tu ambiente. Café y bebidas en Melilla.">
+
+  <title>Mood Café | Melilla</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #171713;
+      --secondary: #22221c;
+      --card: #29291f;
+      --text: #f5f0e5;
+      --muted: #aaa797;
+      --brown: #8d6848;
+      --olive: #85875b;
+      --gold: #d3b77b;
+      --border: rgba(255,255,255,.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .announcement {
+      text-align: center;
+      padding: 9px;
+      background: var(--gold);
+      color: #201b12;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(23,23,19,.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .nav-button,
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 21px;
+      border-radius: 4px;
+      background: var(--gold);
+      color: #211b12;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .button:hover,
+    .nav-button:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .button.outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .button.outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(12,12,10,.92), rgba(12,12,10,.4));
+    }
+
+    .hero-content {
+      max-width: 650px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      margin-bottom: 22px;
+    }
+
+    .hero-content p {
+      max-width: 490px;
+      color: #ded8cb;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 5vw, 46px);
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .story-image {
+      height: 480px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .story-text h2 {
+      font-size: 43px;
+      margin-bottom: 20px;
+    }
+
+    .story-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .quote {
+      border-left: 2px solid var(--gold);
+      padding-left: 17px;
+      color: var(--gold) !important;
+      font-family: "Playfair Display", serif;
+      font-size: 20px !important;
+      margin-top: 25px;
+    }
+
+    .moods {
+      background: var(--secondary);
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .mood-card {
+      background: var(--card);
+      padding: 30px 25px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      transition: .3s;
+    }
+
+    .mood-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .mood-icon {
+      font-size: 29px;
+      margin-bottom: 18px;
+    }
+
+    .mood-card h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .mood-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .drink-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      border-radius: 5px;
+      transition: .3s;
+    }
+
+    .drink-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .drink-card img {
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .drink-info {
+      padding: 21px;
+    }
+
+    .drink-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .drink-top h3 {
+      font-size: 21px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .drink-info p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 42px;
+    }
+
+    .category {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--olive);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .offer {
+      background: var(--secondary);
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .offer-card {
+      padding: 35px;
+      min-height: 190px;
+      background: linear-gradient(135deg, #39372a, #24231d);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    .offer-card small {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .offer-card h3 {
+      font-size: 28px;
+      margin: 12px 0;
+    }
+
+    .offer-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-grid img {
+      height: 240px;
+      object-fit: cover;
+      border-radius: 4px;
+      transition: .3s;
+    }
+
+    .gallery-grid img:hover {
+      opacity: .75;
+    }
+
+    .contact {
+      background: var(--secondary);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info h2 {
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .contact-info > p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .contact-line {
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .contact-line span {
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+    .hours {
+      padding: 30px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    .hours h3 {
+      font-size: 26px;
+      margin-bottom: 22px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .hours-row span:last-child {
+      color: var(--gold);
+      text-align: right;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    footer {
+      padding: 35px 0;
+      background: #11110e;
+      text-align: center;
+    }
+
+    footer .logo {
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 18px 0;
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 30;
+      background: #25D366;
+      color: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 25px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.3);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        gap: 13px;
+        font-size: 11px;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .story-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .story-image {
+        height: 350px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .mood-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .navbar {
+        min-height: 65px;
+      }
+
+      .logo {
+        font-size: 24px;
+      }
+
+      nav {
+        gap: 11px;
+      }
+
+      nav a {
+        font-size: 10px;
+      }
+
+      nav a:nth-child(3) {
+        display: none;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .menu-grid,
+      .offer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid img {
+        height: 160px;
+      }
+
+      .story-text h2,
+      .contact-info h2 {
+        font-size: 34px;
+      }
+
+      .hours {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement" id="announcement"></div>
+
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo" id="logo"></a>
+
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#menu">Menú</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a href="#contacto" class="nav-button">Visítanos</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow" id="heroEyebrow"></div>
+          <h1 id="heroTitle"></h1>
+          <p id="heroDescription"></p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="button">Descubrir menú</a>
+            <a href="#contacto" class="button outline">Encuéntranos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="container story-grid">
+        <img id="storyImage" class="story-image" alt="Interior de Mood Café">
+
+        <div class="story-text">
+          <div class="eyebrow">Nuestra filosofía</div>
+          <h2 id="storyTitle"></h2>
+          <p id="storyDescription"></p>
+          <p class="quote" id="storyQuote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="moods">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Elige tu ambiente</div>
+          <h2>¿Cuál es tu Mood?</h2>
+          <p>Un café para cada momento. Encuentra el ambiente que acompaña tu día.</p>
+        </div>
+
+        <div class="mood-grid" id="moodGrid"></div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Nuestra selección</div>
+          <h2>El menú</h2>
+          <p>Descubre nuestras bebidas y encuentra tu próximo favorito.</p>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section class="offer" id="ofertas">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Algo especial</div>
+          <h2>Ofertas y novedades</h2>
+          <p>Pequeños detalles que hacen especial cada visita.</p>
+        </div>
+
+        <div class="offer-grid" id="offerGrid"></div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Momentos Mood</div>
+          <h2>Nuestra galería</h2>
+          <p>Un vistazo a nuestro mundo.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">Ven a conocernos</div>
+          <h2>Tu próximo momento empieza aquí.</h2>
+          <p>Estamos deseando recibirte. Ven a disfrutar de tu café favorito en Mood Café.</p>
+
+          <div class="contact-line">
+            <span>📍</span><strong>Dirección:</strong>
+            <span id="address"></span>
+          </div>
+
+          <div class="contact-line">
+            <span>📞</span><strong>Teléfono:</strong>
+            <span id="phone"></span>
+          </div>
+
+          <div class="contact-line">
+            <span>✉️</span><strong>Email:</strong>
+            <span id="email"></span>
+          </div>
+
+          <div class="contact-actions">
+            <a class="button" id="whatsappButton" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="button outline" id="mapButton" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+
+        <div class="hours">
+          <h3>Horario de apertura</h3>
+          <div id="hoursList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo" id="footerLogo"></div>
+      <p id="footerText"></p>
+
+      <div class="socials" id="socials"></div>
+
+      <p>© <span id="year"></span> <span id="footerName"></span>. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" id="floatingWhatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+
+  <script>
+    /* =====================================================
+       MOOD CAFÉ - PANEL PRINCIPAL DE CONFIGURACIÓN
+
+       MODIFICA LOS DATOS AQUÍ.
+       No necesitas tocar el resto del código.
+    ===================================================== */
+
+    const CONFIG = {
+
+      cafe: {
+        name: "Mood Café",
+        slogan: "Tu momento, tu ambiente.",
+        city: "Melilla",
+        address: "Calle General Marina, Melilla, España"
+      },
+
+      contact: {
+        phone: "+34 600461487",
+        whatsapp: "34600461487",
+        email: "caffe.mood1@gmail.com",
+
+        instagram: "https://instagram.com/",
+        facebook: "https://facebook.com/",
+        tiktok: "https://tiktok.com/"
+      },
+
+      announcement: "MOOD CAFÉ · MELILLA · TU MOMENTO, TU AMBIENTE",
+
+      text: {
+        heroEyebrow: "CAFÉ · SABOR · EXPERIENCIA",
+        heroTitle: "No es solo café. Es tu momento.",
+        heroDescription: "Un espacio para desconectar, disfrutar y encontrar tu propio Mood. Te esperamos en Melilla.",
+
+        storyTitle: "Un lugar para sentirte bien.",
+        storyDescription: "En Mood Café creemos que un café es mucho más que una bebida. Es una pausa, una conversación, una idea o simplemente un momento para ti. Queremos ofrecerte un espacio acogedor donde cada detalle tenga personalidad.",
+
+        storyQuote: "Cada día merece un buen momento.",
+
+        footerText: "Tu momento, tu ambiente. Hecho con pasión en Melilla."
+      },
+
+      images: {
+        hero: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85",
+
+        story: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85",
+
+        gallery: [
+          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=85"
+        ]
+      },
+
+      colors: {
+        background: "#171713",
+        secondary: "#22221c",
+        card: "#29291f",
+        text: "#f5f0e5",
+        muted: "#aaa797",
+        brown: "#8d6848",
+        olive: "#85875b",
+        gold: "#d3b77b"
+      },
+
+      settings: {
+        currency: "€",
+        showStory: true,
+        showGallery: true,
+        showOffers: true,
+        showMoods: true
+      },
+
+      hours: [
+        { day: "Lunes - Viernes", time: "08:00 - 22:00" },
+        { day: "Sábado", time: "09:00 - 23:00" },
+        { day: "Domingo", time: "09:00 - 21:00" }
+      ],
+
+      moods: [
+        {
+          icon: "☕",
+          name: "Focus Mood",
+          description: "Para concentrarte, estudiar o trabajar tranquilamente."
+        },
+        {
+          icon: "🌿",
+          name: "Calm Mood",
+          description: "Un momento de calma para desconectar del mundo."
+        },
+        {
+          icon: "☀️",
+          name: "Fresh Mood",
+          description: "Energía, frescura y buen ambiente para tu día."
+        }
+      ],
+
+      drinks: [
+        {
+          name: "Espresso",
+          price: 1.50,
+          category: "Coffee",
+          description: "Intenso, equilibrado y lleno de carácter.",
+          image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85",
+          available: true
+        },
+        {
+          name: "Caffè Latte",
+          price: 2.80,
+          category: "Coffee",
+          description: "Espresso con leche cremosa y suave.",
+          image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85",
+          available: true
+        },
+        {
+          name: "Iced Latte",
+          price: 3.20,
+          category: "Cold Coffee",
+          description: "Café frío, leche y mucho sabor.",
+          image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85",
+          available: true
+        },
+        {
+          name: "Cold Brew",
+          price: 3.50,
+          category: "Cold Coffee",
+          description: "Café infusionado en frío, suave y refrescante.",
+          image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85",
+          available: true
+        },
+        {
+          name: "Cappuccino",
+          price: 2.70,
+          category: "Coffee",
+          description: "Espresso, leche vaporizada y espuma.",
+          image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=85",
+          available: true
+        },
+        {
+          name: "Matcha Latte",
+          price: 3.80,
+          category: "Special Drinks",
+          description: "Matcha con leche, una experiencia diferente.",
+          image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85",
+          available: true
+        }
+      ],
+
+      offers: [
+        {
+          label: "Oferta especial",
+          title: "Coffee Time",
+          description: "Tu pausa favorita merece un momento especial."
+        },
+        {
+          label: "Novedad",
+          title: "Descubre nuevos sabores",
+          description: "Prueba nuestras bebidas especiales y encuentra tu favorita."
+        }
+      ]
+    };
+
+    /* =====================================================
+       FIN DE LA CONFIGURACIÓN
+       El resto del código actualiza la página automáticamente.
+    ===================================================== */
+
+    const $ = (id) => document.getElementById(id);
+
+    function setText(id, value) {
+      $(id).textContent = value ?? "";
+    }
+
+    function cleanPhone(value) {
+      return String(value).replace(/[^\d+]/g, "");
+    }
+
+    function applyColors() {
+      const root = document.documentElement;
+
+      Object.entries(CONFIG.colors).forEach(([key, value]) => {
+        root.style.setProperty("--" + key, value);
+      });
+    }
+
+    function renderCafe() {
+      const cafe = CONFIG.cafe;
+      const text = CONFIG.text;
+
+      document.title = cafe.name + " | " + cafe.city;
+
+      setText("announcement", CONFIG.announcement);
+
+      $("logo").innerHTML = `${cafe.name.split(" ")[0]} <span>${cafe.name.split(" ").slice(1).join(" ")}</span>`;
+      $("footerLogo").innerHTML = $("logo").innerHTML;
+
+      setText("heroEyebrow", text.heroEyebrow);
+      setText("heroTitle", text.heroTitle);
+      setText("heroDescription", text.heroDescription);
+
+      setText("storyTitle", text.storyTitle);
+      setText("storyDescription", text.storyDescription);
+      setText("storyQuote", text.storyQuote);
+
+      setText("footerText", text.footerText);
+      setText("footerName", cafe.name);
+      setText("year", new Date().getFullYear());
+
+      $("address").textContent = cafe.address;
+      $("phone").textContent = CONFIG.contact.phone;
+      $("email").textContent = CONFIG.contact.email;
+
+      $("heroEyebrow").textContent += " · " + cafe.city;
+
+      $("hero").style.backgroundImage = `url("${CONFIG.images.hero}")`;
+      $("storyImage").src = CONFIG.images.story;
+
+      const number = cleanPhone(CONFIG.contact.whatsapp);
+      const message = encodeURIComponent("Hola, me gustaría obtener información sobre Mood Café.");
+
+      const whatsappUrl = `https://wa.me/${number}?text=${message}`;
+
+      $("whatsappButton").href = whatsappUrl;
+      $("floatingWhatsapp").href = whatsappUrl;
+
+      const mapQuery = encodeURIComponent(cafe.address);
+      $("mapButton").href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+      if (!CONFIG.settings.showStory) {
+        $("nosotros").classList.add("hidden");
+      }
+
+      if (!CONFIG.settings.showGallery) {
+        $("galeria").classList.add("hidden");
+      }
+
+      if (!CONFIG.settings.showOffers) {
+        $("ofertas").classList.add("hidden");
+      }
+
+      if (!CONFIG.settings.showMoods) {
+        document.querySelector(".moods").classList.add("hidden");
+      }
+    }
+
+    function renderMoods() {
+      $("moodGrid").innerHTML = CONFIG.moods.map(mood => `
+        <article class="mood-card">
+          <div class="mood-icon">${mood.icon}</div>
+          <h3>${mood.name}</h3>
+          <p>${mood.description}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderDrinks() {
+      const drinks = CONFIG.drinks.filter(drink => drink.available);
+
+      $("menuGrid").innerHTML = drinks.map(drink => `
+        <article class="drink-card">
+          <img
+            src="${drink.image}"
+            alt="${drink.name}"
+            loading="lazy"
+          >
+
+          <div class="drink-info">
+            <div class="drink-top">
+              <h3>${drink.name}</h3>
+              <span class="price">${Number(drink.price).toFixed(2)} ${CONFIG.settings.currency}</span>
+            </div>
+
+            <p>${drink.description}</p>
+            <span class="category">${drink.category}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderOffers() {
+      $("offerGrid").innerHTML = CONFIG.offers.map(offer => `
+        <article class="offer-card">
+          <small>${offer.label}</small>
+          <h3>${offer.title}</h3>
+          <p>${offer.description}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderGallery() {
+      $("galleryGrid").innerHTML = CONFIG.images.gallery.map((image, index) => `
+        <img
+          src="${image}"
+          alt="Mood Café - Fotografía ${index + 1}"
+          loading="lazy"
+        >
+      `).join("");
+    }
+
+    function renderHours() {
+      $("hoursList").innerHTML = CONFIG.hours.map(item => `
+        <div class="hours-row">
+          <span>${item.day}</span>
+          <span>${item.time}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderSocials() {
+      const socials = [
+        ["Instagram", CONFIG.contact.instagram],
+        ["Facebook", CONFIG.contact.facebook],
+        ["TikTok", CONFIG.contact.tiktok]
+      ];
+
+      $("socials").innerHTML = socials
+        .filter(item => item[1])
+        .map(item => `
+          <a href="${item[1]}" target="_blank" rel="noopener">
+            ${item[0]}
+          </a>
+        `).join("");
+    }
+
+    function init() {
+      applyColors();
+      renderCafe();
+      renderMoods();
+      renderDrinks();
+      renderOffers();
+      renderGallery();
+      renderHours();
+      renderSocials();
+    }
+
+    init();
+  </script>
+
+</body>
+</html>
